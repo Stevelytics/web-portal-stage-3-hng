@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insighta Labs+ | Web Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+    <nav class="bg-blue-600 text-white p-4 shadow-md flex justify-between items-center">
+        <h1 class="text-xl font-bold">🚀 Insighta Labs+</h1>
+        <a href="/logout" class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded">Logout</a>
+    </nav>
+
+    <main class="max-w-4xl mx-auto mt-10 p-6 bg-white shadow-lg rounded-lg">
+        <h2 class="text-2xl font-bold mb-4">Welcome, Analyst!</h2>
+        
+        <div class="mb-6 p-4 bg-green-100 text-green-800 rounded">
+            ✅ Secure Session Active (Tokens stored in HTTP-Only Cookies)
+        </div>
+
+        <h3 class="text-lg font-semibold mb-2">Demographic Profiles</h3>
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-gray-200">
+                    <th class="p-3 border-b">ID</th>
+                    <th class="p-3 border-b">Name</th>
+                    <th class="p-3 border-b">Gender</th>
+                    <th class="p-3 border-b">Age</th>
+                    <th class="p-3 border-b">Country</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (profiles && profiles.length > 0) { %>
+                    <% profiles.forEach(profile => { %>
+                        <tr class="hover:bg-gray-100">
+                            <td class="p-3 border-b"><%= profile.id.split('-')[0] %></td>
+                            <td class="p-3 border-b capitalize"><%= profile.name %></td>
+                            <td class="p-3 border-b capitalize"><%= profile.gender %></td>
+                            <td class="p-3 border-b"><%= profile.age %></td>
+                            <td class="p-3 border-b"><%= profile.country_id %></td>
+                        </tr>
+                    <% }) %>
+                <% } else { %>
+                    <tr><td colspan="5" class="p-3 text-center text-gray-500">No profiles found.</td></tr>
+                <% } %>
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>
